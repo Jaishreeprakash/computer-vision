@@ -1,0 +1,37 @@
+import cv2
+
+# Read the image
+image = cv2.imread("input.jpg")
+
+# Get original dimensions
+height, width = image.shape[:2]
+
+# Scale factors
+scale_up = 2.0      # Enlarge image (2x)
+scale_down = 0.5    # Reduce image (50%)
+
+# Resize to bigger size
+bigger = cv2.resize(
+    image,
+    (int(width * scale_up), int(height * scale_up)),
+    interpolation=cv2.INTER_LINEAR
+)
+
+# Resize to smaller size
+smaller = cv2.resize(
+    image,
+    (int(width * scale_down), int(height * scale_down)),
+    interpolation=cv2.INTER_AREA
+)
+
+# Display images
+cv2.imshow("Original", image)
+cv2.imshow("Bigger Image", bigger)
+cv2.imshow("Smaller Image", smaller)
+
+cv2.waitKey(0)
+cv2.destroyAllWindows()
+
+# Save resized images
+cv2.imwrite("bigger_image.jpg", bigger)
+cv2.imwrite("smaller_image.jpg", smaller)
