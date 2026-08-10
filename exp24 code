@@ -1,0 +1,34 @@
+import cv2
+import numpy as np
+
+# Read the image
+image = cv2.imread("input.jpg")
+
+if image is None:
+    print("Error: Image not found!")
+    exit()
+
+# Apply Gaussian Blur
+blurred = cv2.GaussianBlur(image, (5, 5), 0)
+
+# High-boost factor
+A = 2.0
+
+# High-boost filtering
+# Sharpened = A * Original - Blurred
+high_boost = cv2.addWeighted(
+    image, A,
+    blurred, -1,
+    0
+)
+
+# Display images
+cv2.imshow("Original Image", image)
+cv2.imshow("Blurred Image", blurred)
+cv2.imshow("High-Boost Sharpened Image", high_boost)
+
+# Save output
+cv2.imwrite("high_boost_output.jpg", high_boost)
+
+cv2.waitKey(0)
+cv2.destroyAllWindows()
