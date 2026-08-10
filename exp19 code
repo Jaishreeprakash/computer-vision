@@ -1,0 +1,34 @@
+import cv2
+import numpy as np
+
+# Read the image
+image = cv2.imread("input.jpg")
+
+if image is None:
+    print("Error: Image not found!")
+    exit()
+
+# Convert image to grayscale
+gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+
+# Sobel along X-axis
+sobel_x = cv2.Sobel(gray, cv2.CV_64F, 1, 0, ksize=3)
+
+# Sobel along Y-axis
+sobel_y = cv2.Sobel(gray, cv2.CV_64F, 0, 1, ksize=3)
+
+# Calculate combined XY edges
+sobel_xy = cv2.magnitude(sobel_x, sobel_y)
+
+# Convert to uint8
+sobel_xy = cv2.convertScaleAbs(sobel_xy)
+
+# Display images
+cv2.imshow("Original Image", image)
+cv2.imshow("Sobel XY Edge Detection", sobel_xy)
+
+# Save output
+cv2.imwrite("sobel_xy_output.jpg", sobel_xy)
+
+cv2.waitKey(0)
+cv2.destroyAllWindows()
