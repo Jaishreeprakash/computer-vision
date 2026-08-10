@@ -1,0 +1,42 @@
+import cv2
+import numpy as np
+
+# Read the image
+image = cv2.imread("input.jpg")
+
+if image is None:
+    print("Error: Image not found!")
+    exit()
+
+# Get image dimensions
+height, width = image.shape[:2]
+
+# Three points from the original image
+pts1 = np.float32([
+    [50, 50],
+    [200, 50],
+    [50, 200]
+])
+
+# Three corresponding points in the transformed image
+pts2 = np.float32([
+    [20, 100],
+    [200, 50],
+    [80, 250]
+])
+
+# Calculate affine transformation matrix
+M = cv2.getAffineTransform(pts1, pts2)
+
+# Apply affine transformation
+affine_image = cv2.warpAffine(image, M, (width, height))
+
+# Display images
+cv2.imshow("Original Image", image)
+cv2.imshow("Affine Transformed Image", affine_image)
+
+# Save output
+cv2.imwrite("affine_output.jpg", affine_image)
+
+cv2.waitKey(0)
+cv2.destroyAllWindows()
