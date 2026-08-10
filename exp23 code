@@ -1,0 +1,33 @@
+import cv2
+import numpy as np
+
+# Read the image
+image = cv2.imread("input.jpg")
+
+if image is None:
+    print("Error: Image not found!")
+    exit()
+
+# Apply Gaussian Blur
+blurred = cv2.GaussianBlur(image, (5, 5), 0)
+
+# Unsharp masking
+# Sharpened = Original + Amount * (Original - Blurred)
+amount = 1.5
+
+sharpened = cv2.addWeighted(
+    image, 1 + amount,
+    blurred, -amount,
+    0
+)
+
+# Display images
+cv2.imshow("Original Image", image)
+cv2.imshow("Blurred Image", blurred)
+cv2.imshow("Unsharp Masked Image", sharpened)
+
+# Save output
+cv2.imwrite("unsharp_output.jpg", sharpened)
+
+cv2.waitKey(0)
+cv2.destroyAllWindows()
