@@ -1,0 +1,35 @@
+import cv2
+import numpy as np
+
+# Read the image
+image = cv2.imread("input.jpg")
+
+if image is None:
+    print("Error: Image not found!")
+    exit()
+
+# Image dimensions
+height, width = image.shape[:2]
+
+# Movement values
+tx = 100   # Move 100 pixels to the right
+ty = 50    # Move 50 pixels downward
+
+# Translation matrix
+M = np.float32([
+    [1, 0, tx],
+    [0, 1, ty]
+])
+
+# Apply translation
+translated = cv2.warpAffine(image, M, (width, height))
+
+# Display original and moved image
+cv2.imshow("Original Image", image)
+cv2.imshow("Translated Image", translated)
+
+cv2.waitKey(0)
+cv2.destroyAllWindows()
+
+# Save the output
+cv2.imwrite("translated_image.jpg", translated)
